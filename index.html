@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Planner - Master Your Learning Journey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-background">
+        <div class="aurora"></div>
+        <div class="particle-container" id="particles"></div>
+        <div class="glowing-blob blob-1"></div>
+        <div class="glowing-blob blob-2"></div>
+        <div class="glowing-blob blob-3"></div>
+    </div>
+
+    <div id="cursor-trail" class="cursor-trail"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">StudyAI</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#planner" class="nav-link">Planner</a>
+                <a href="#tasks" class="nav-link">Tasks</a>
+                <a href="#analytics" class="nav-link">Analytics</a>
+                <a href="#achievements" class="nav-link">Achievements</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+                <button class="notification-btn" title="Notifications">🔔</button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Study Smarter with AI</h1>
+            <p class="hero-subtitle">Organize your study schedule, boost productivity, manage tasks efficiently, and receive intelligent study recommendations powered by artificial intelligence.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('planner').scrollIntoView({behavior: 'smooth'})">
+                    Start Planning
+                </button>
+                <button class="btn btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">
+                    Explore Features
+                </button>
+            </div>
+        </div>
+        <div class="dashboard-preview">
+            <div class="dashboard-card">
+                <div class="dashboard-header">
+                    <div class="header-title">Today's Schedule</div>
+                    <div class="header-icon">📅</div>
+                </div>
+                <div class="dashboard-stats">
+                    <div class="stat">
+                        <div class="stat-value">6.5h</div>
+                        <div class="stat-label">Study Time</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Tasks</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">92%</div>
+                        <div class="stat-label">Focus</div>
+                    </div>
+                </div>
+                <div class="dashboard-progress">
+                    <div class="progress-item">
+                        <div class="progress-label">Math</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">Physics</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2>Premium Features</h2>
+            <p>Everything you need to master your studies</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" data-tilt>
+                <div class="feature-icon">🤖</div>
+                <h3>AI Study Planner</h3>
+                <p>Get personalized study plans created by AI. Optimize your learning sequence based on your goals and available time.</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <div class="feature-icon">📋</div>
+                <h3>Smart Task Manager</h3>
+                <p>Create, organize, and track study tasks with intelligent prioritization and automatic deadline reminders.</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <div class="feature-icon">🎯</div>
+                <h3>Focus Mode</h3>
+                <p>Eliminate distractions with a distraction-free interface and ambient sounds to boost concentration.</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <div class="feature-icon">📊</div>
+                <h3>Progress Analytics</h3>
+                <p>Track your study patterns, performance metrics, and get insights to improve your learning efficiency.</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <div class="feature-icon">⏱️</div>
+                <h3>Pomodoro Timer</h3>
+                <p>Master time management with the proven Pomodoro technique and customizable study sessions.</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <div class="feature-icon">📅</div>
+                <h3>Calendar Planning</h3>
+                <p>Visualize your study schedule, mark exam dates, and plan your learning timeline efficiently.</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <div class="feature-icon">🏆</div>
+                <h3>Achievement System</h3>
+                <p>Unlock badges, maintain streaks, and celebrate milestones as you progress through your studies.</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <div class="feature-icon">📝</div>
+                <h3>Study Notes</h3>
+                <p>Write rich notes, organize with color tags, bookmark important content, and search instantly.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="planner" class="study-planner">
+        <div class="section-header">
+            <h2>Generate Your Study Plan</h2>
+            <p>AI-powered personalized learning schedule</p>
+        </div>
+        <div class="planner-container">
+            <form class="planner-form" id="plannerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" placeholder="e.g., Mathematics" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Topic</label>
+                        <input type="text" placeholder="e.g., Calculus" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Knowledge Level</label>
+                        <select required>
+                            <option value="">Select level</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Available Hours</label>
+                        <input type="number" min="1" max="12" placeholder="Hours per day" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Exam Date</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select required>
+                            <option value="">Select priority</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Preferred Study Time</label>
+                        <div class="time-buttons">
+                            <button type="button" class="time-btn" data-time="morning">Morning</button>
+                            <button type="button" class="time-btn" data-time="afternoon">Afternoon</button>
+                            <button type="button" class="time-btn" data-time="evening">Evening</button>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary full">Generate Study Plan</button>
+            </form>
+
+            <div class="study-plan-result" id="studyPlanResult" style="display: none;">
+                <div class="loading-state" id="loadingState">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-messages">
+                        <p class="loading-message">Analyzing syllabus...</p>
+                    </div>
+                </div>
+                <div class="plan-timeline" id="planTimeline" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="tasks" class="task-manager">
+        <div class="section-header">
+            <h2>Task Manager</h2>
+            <p>Organize and track your study tasks</p>
+        </div>
+        <div class="task-container">
+            <div class="task-form-section">
+                <form class="task-form" id="taskForm">
+                    <input type="text" id="taskTitle" placeholder="Task title" required>
+                    <input type="text" id="taskSubject" placeholder="Subject" required>
+                    <input type="date" id="taskDeadline" required>
+                    <select id="taskPriority" required>
+                        <option value="">Select Priority</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </form>
+            </div>
+            <div class="tasks-display">
+                <div class="task-section">
+                    <h3> High Priority</h3>
+                    <div class="task-list" id="taskListHigh"></div>
+                </div>
+                <div class="task-section">
+                    <h3> Medium Priority</h3>
+                    <div class="task-list" id="taskListMedium"></div>
+                </div>
+                <div class="task-section">
+                    <h3> Low Priority</h3>
+                    <div class="task-list" id="taskListLow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="calendar" class="calendar-section">
+        <div class="section-header">
+            <h2>Study Calendar</h2>
+            <p>Plan and visualize your study schedule</p>
+        </div>
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <button id="prevMonth" class="month-nav">❮</button>
+                <h3 id="monthYear"></h3>
+                <button id="nextMonth" class="month-nav">❯</button>
+            </div>
+            <div class="calendar-weekdays">
+                <div class="weekday">Sun</div>
+                <div class="weekday">Mon</div>
+                <div class="weekday">Tue</div>
+                <div class="weekday">Wed</div>
+                <div class="weekday">Thu</div>
+                <div class="weekday">Fri</div>
+                <div class="weekday">Sat</div>
+            </div>
+            <div class="calendar-days" id="calendarDays"></div>
+        </div>
+    </section>
+
+
+    <section id="timer" class="pomodoro-section">
+        <div class="section-header">
+            <h2>Pomodoro Timer</h2>
+            <p>Master your study sessions</p>
+        </div>
+        <div class="timer-container">
+            <div class="timer-display">
+                <svg class="timer-circle" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="90" class="timer-bg"></circle>
+                    <circle cx="100" cy="100" r="90" class="timer-progress"></circle>
+                </svg>
+                <div class="timer-text">
+                    <div class="timer-time" id="timerTime">25:00</div>
+                    <div class="timer-label">Study Session</div>
+                </div>
+            </div>
+            <div class="timer-controls">
+                <button class="btn btn-secondary" id="startBtn">Start</button>
+                <button class="btn btn-secondary" id="pauseBtn" disabled>Pause</button>
+                <button class="btn btn-secondary" id="resetBtn">Reset</button>
+            </div>
+            <div class="timer-settings">
+                <label>Study Duration (min)</label>
+                <input type="number" id="studyDuration" value="25" min="1" max="120">
+                <label>Break Duration (min)</label>
+                <input type="number" id="breakDuration" value="5" min="1" max="60">
+            </div>
+        </div>
+    </section>
+
+
+    <section id="focus" class="focus-section">
+        <div class="section-header">
+            <h2>Focus Mode</h2>
+            <p>Eliminate distractions and maximize concentration</p>
+        </div>
+        <div class="focus-container">
+            <button class="btn btn-primary btn-large" id="focusModeBtn">Enter Focus Mode</button>
+            <div class="ambient-sounds">
+                <p>Choose ambient sounds for focus:</p>
+                <div class="sound-buttons">
+                    <button class="sound-btn" data-sound="rain"> Rain</button>
+                    <button class="sound-btn" data-sound="forest"> Forest</button>
+                    <button class="sound-btn" data-sound="ocean"> Ocean</button>
+                    <button class="sound-btn" data-sound="cafe">Cafe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="focus-mode-overlay" id="focusModeOverlay" style="display: none;">
+        <div class="focus-mode-content">
+            <button class="focus-close" id="focusClose">✕</button>
+            <div class="focus-timer">
+                <div id="focusTimerDisplay">25:00</div>
+            </div>
+            <div class="focus-task">
+                <p id="focusTaskText">No task selected</p>
+            </div>
+            <div class="focus-controls">
+                <button id="focusPauseBtn" class="btn btn-secondary">Pause</button>
+                <button id="focusResumeBtn" class="btn btn-secondary" disabled>Resume</button>
+            </div>
+        </div>
+    </div>
+
+
+    <section id="analytics" class="analytics">
+        <div class="section-header">
+            <h2>Your Analytics</h2>
+            <p>Track your progress and performance</p>
+        </div>
+        <div class="analytics-grid">
+            <div class="analytics-card">
+                <div class="card-icon">📈</div>
+                <h3>Daily Study Hours</h3>
+                <div class="stat-number" data-target="6.5">0</div>
+                <p class="stat-unit">hours</p>
+            </div>
+            <div class="analytics-card">
+                <div class="card-icon">📊</div>
+                <h3>Weekly Progress</h3>
+                <div class="stat-number" data-target="92">0</div>
+                <p class="stat-unit">%</p>
+            </div>
+            <div class="analytics-card">
+                <div class="card-icon">🎯</div>
+                <h3>Tasks Completed</h3>
+                <div class="stat-number" data-target="24">0</div>
+                <p class="stat-unit">tasks</p>
+            </div>
+            <div class="analytics-card">
+                <div class="card-icon">🔥</div>
+                <h3>Current Streak</h3>
+                <div class="stat-number" data-target="18">0</div>
+                <p class="stat-unit">days</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <div class="chart">
+                <h3>Study Time by Subject</h3>
+                <div class="subject-chart" id="subjectChart"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="insights" class="ai-insights">
+        <div class="section-header">
+            <h2>AI Insights</h2>
+            <p>Personalized recommendations to optimize your learning</p>
+        </div>
+        <div class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-icon">🌅</div>
+                <h3>Optimal Study Time</h3>
+                <p>You perform 23% better during morning hours (6 AM - 11 AM). Schedule important topics during this time.</p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon">⚠️</div>
+                <h3>Physics Focus Needed</h3>
+                <p>Physics requires additional revision before your exam. We recommend 3 focused sessions next week.</p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon">📈</div>
+                <h3>Consistency Improvement</h3>
+                <p>Your study consistency has improved by 18% this week. Maintain this momentum to achieve your goals!</p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon"></div>
+                <h3>Exam Preparation</h3>
+                <p>Two comprehensive revision sessions are recommended before the Mathematics examination on Dec 15.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="achievements" class="achievements">
+        <div class="section-header">
+            <h2>Achievements</h2>
+            <p>Celebrate your study milestones</p>
+        </div>
+        <div class="achievements-grid">
+            <div class="achievement-badge" data-achievement="first-session">
+                <div class="badge-icon">🚀</div>
+                <h3>First Study Session</h3>
+                <p>Started your first study session</p>
+                <div class="badge-status">Unlocked</div>
+            </div>
+            <div class="achievement-badge" data-achievement="7-day">
+                <div class="badge-icon">🔥</div>
+                <h3>7-Day Streak</h3>
+                <p>Studied 7 consecutive days</p>
+                <div class="badge-status">Unlocked</div>
+            </div>
+            <div class="achievement-badge" data-achievement="30-day">
+                <div class="badge-icon">👑</div>
+                <h3>30-Day Streak</h3>
+                <p>Studied 30 consecutive days</p>
+                <div class="badge-status locked">Locked</div>
+            </div>
+            <div class="achievement-badge" data-achievement="100-hours">
+                <div class="badge-icon">💯</div>
+                <h3>100 Hours Studied</h3>
+                <p>Completed 100 hours of study</p>
+                <div class="badge-status locked">Locked</div>
+            </div>
+            <div class="achievement-badge" data-achievement="perfect-week">
+                <div class="badge-icon">⭐</div>
+                <h3>Perfect Week</h3>
+                <p>Completed all daily goals for a week</p>
+                <div class="badge-status locked">Locked</div>
+            </div>
+            <div class="achievement-badge" data-achievement="focus-master">
+                <div class="badge-icon">🎯</div>
+                <h3>Focus Master</h3>
+                <p>Completed 50 focused study sessions</p>
+                <div class="badge-status locked">Locked</div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="notes" class="study-notes">
+        <div class="section-header">
+            <h2>Study Notes</h2>
+            <p>Organize and manage your study notes</p>
+        </div>
+        <div class="notes-container">
+            <div class="notes-toolbar">
+                <input type="text" id="noteSearch" placeholder="Search notes..." class="note-search">
+                <button class="btn btn-secondary" id="addNoteBtn">+ New Note</button>
+            </div>
+            <div class="notes-grid" id="notesGrid"></div>
+        </div>
+    </section>
+
+
+    <section id="resources" class="resources">
+        <div class="section-header">
+            <h2>Study Resources</h2>
+            <p>Curated study materials and helpful resources</p>
+        </div>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <div class="resource-header">
+                    <h3>Calculus Fundamentals</h3>
+                    <span class="resource-badge">PDF</span>
+                </div>
+                <p class="resource-subject">Mathematics</p>
+                <p class="resource-description">Complete guide to calculus concepts and practice problems.</p>
+                <div class="resource-actions">
+                    <button class="btn-icon" title="Download">📥</button>
+                    <button class="btn-icon" title="Bookmark">🔖</button>
+                    <button class="btn-icon" title="Preview">👁️</button>
+                </div>
+            </div>
+            <div class="resource-card">
+                <div class="resource-header">
+                    <h3>Physics Essentials</h3>
+                    <span class="resource-badge">Video</span>
+                </div>
+                <p class="resource-subject">Physics</p>
+                <p class="resource-description">Video lectures on core physics principles and experiments.</p>
+                <div class="resource-actions">
+                    <button class="btn-icon" title="Download">📥</button>
+                    <button class="btn-icon" title="Bookmark">🔖</button>
+                    <button class="btn-icon" title="Preview">👁️</button>
+                </div>
+            </div>
+            <div class="resource-card">
+                <div class="resource-header">
+                    <h3>Chemistry Lab Manual</h3>
+                    <span class="resource-badge">PDF</span>
+                </div>
+                <p class="resource-subject">Chemistry</p>
+                <p class="resource-description">Practical experiments and lab procedures for chemistry.</p>
+                <div class="resource-actions">
+                    <button class="btn-icon" title="Download">📥</button>
+                    <button class="btn-icon" title="Bookmark">🔖</button>
+                    <button class="btn-icon" title="Preview">👁️</button>
+                </div>
+            </div>
+            <div class="resource-card">
+                <div class="resource-header">
+                    <h3>Biology Study Guide</h3>
+                    <span class="resource-badge">PDF</span>
+                </div>
+                <p class="resource-subject">Biology</p>
+                <p class="resource-description">Comprehensive study guide with diagrams and summaries.</p>
+                <div class="resource-actions">
+                    <button class="btn-icon" title="Download">📥</button>
+                    <button class="btn-icon" title="Bookmark">🔖</button>
+                    <button class="btn-icon" title="Preview">👁️</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="leaderboard" class="leaderboard">
+        <div class="section-header">
+            <h2>Leaderboard</h2>
+            <p>See how you rank among students</p>
+        </div>
+        <div class="leaderboard-container">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student</th>
+                        <th>Study Hours</th>
+                        <th>Streak</th>
+                        <th>Tasks</th>
+                        <th>Achievements</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <section id="testimonials" class="testimonials">
+        <div class="section-header">
+            <h2>Student Testimonials</h2>
+            <p>Real stories from students using StudyAI</p>
+        </div>
+        <div class="testimonials-carousel">
+            <div class="testimonials-track" id="testimonialsTrack">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">"This AI Study Planner completely transformed how I prepare for exams. The personalized study plans save me hours of planning!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-name">Sarah Chen</div>
+                            <div class="author-title">Medical Student</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">"The Focus Mode with ambient sounds helped me concentrate better than ever before. My grades improved significantly!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-name">James Rodriguez</div>
+                            <div class="author-title">Engineering Student</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">"Tracking my progress with the analytics dashboard kept me motivated. Achieving those badges felt amazing!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-name">Emma Johnson</div>
+                            <div class="author-title">Law Student</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-nav">
+                <button class="carousel-prev">❮</button>
+                <button class="carousel-next">❯</button>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="faq" class="faq">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How does the AI study planner work?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>The AI analyzes your subject, available study hours, and exam date to create an optimized study plan that considers your learning level and preferred study times.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Can I use Focus Mode without internet?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! Focus Mode and all core features work offline. Your data is saved locally, so you can study anywhere.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How are my study data saved?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>All your tasks, notes, and settings are saved in your browser's local storage. This means your data persists even after closing the app.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Can I customize the Pomodoro timer?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! You can set custom study and break durations to match your preferred study rhythm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact" class="contact">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>We'd love to hear from you</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>Subject</label>
+                <input type="text" placeholder="How can we help?" required>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea placeholder="Your message..." rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full">Send Message</button>
+            <div class="form-message" id="formMessage" style="display: none;"></div>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>StudyAI</h3>
+                <p>Master your learning journey with AI-powered study planning.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#planner">Planner</a></li>
+                    <li><a href="#analytics">Analytics</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p id="copyrightText">&copy; 2026 Ashutosh Nishad. All rights reserved.</p>
+            <button class="back-to-top" id="backToTop">↑ Back to Top</button>
+        </div>
+    </footer>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3>StudyAI Assistant</h3>
+            <button class="chatbot-minimize" id="chatbotMinimize">−</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages"></div>
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbotInput" placeholder="Ask me anything..." class="chatbot-input">
+            <button id="chatbotSend" class="chatbot-send">Send</button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" id="chatbotToggle">💬 Chat</button>
+
+    <script src="style.js"></script>
+</body>
+</html>
